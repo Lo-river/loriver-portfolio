@@ -60,9 +60,13 @@ const translations = {
     "lia.title":"Ladda ner och läs mer om vad det innebär att ta emot en praktikant från Nackademin.",
     "lia.hint":"PDF • 1–2 min läsning",
     "p.project":"<strong>Några projekt jag jobbat med ↓</strong>",
-    "project.1":`Productivity App - "Groundly" (Grupprojekt)`,
+    "project.1":`Productivity App - "Groundly"`,
+    "project-text.1":` En frontendapplikation byggd med agila metoder som hjälper dig att organisera uppgifter och hålla koll på produktivitet. Designad med Figma, implementerad med HTML, CSS/SCSS och JavaScript.`,
     "project.2":`Tamagotchi spel - "Offigotchi"`,
+    "project-text.2":`Ett interaktivt webbspel inspirerat av Tamagotchi — sköt om en virtuell vän genom att mata, leka och underhålla. Bygger på JavaScript för logik och responsivt beteende. `,
     "project.3":`Quiz App - "Space Quiz"`,
+    "project-text.3":`En quiz-applikation som testar användarens kunskap om rymden med flervalsfrågor. Innehåller dynamisk feedback och användarvänlig layout.</p>`,
+    
     "cta.try":"<strong>Testa</strong>",
     "backToTop":"Till toppen"
   },
@@ -84,9 +88,12 @@ const translations = {
     "lia.title":" Download and learn more about what it means to host an intern from Nackademin.",
     "lia.hint":"PDF • 1–2 min read",
     "p.project":"<strong>Some projects I’ve made ↓</strong>",
-    "project.1":`Productivity App - "Groundly" (Group project)`,
+    "project.1":`Productivity App - "Groundly" `,
+    "project-text.1":`A frontend productivity app developed using agile methods to help you organize tasks and track efficiency. Designed in Figma, built with HTML, SCSS/CSS and JavaScript.`,
     "project.2":`Tamagotchi game - "Offigotchi"`,
+    "project-text.2":` An interactive web game inspired by Tamagotchi — care for a virtual pet by feeding, playing, and maintaining its wellbeing. Powered by JavaScript with responsive behavior.`,
     "project.3":`Quiz App - "Space Quiz" `,
+    "project-text.3":` A quiz application testing users’ space knowledge via multiple-choice questions. Includes dynamic feedback and a user-friendly layout.`,
     "cta.try":"<strong>Try it out</strong>",
     "backToTop":"Back to top"
   }
@@ -113,6 +120,22 @@ function applyLang(lang){
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-pressed", active ? "true" : "false");
   });
+
+
+  const cvLink = document.querySelector("[data-cv-link]");
+  if (cvLink) {
+    const fileName = (lang === "eng")
+      ? "lo-river-loof-cv-eng.pdf"
+      : "lo-river-loof-cv-swe.pdf";
+
+    const dlName = (lang === "eng")
+      ? "loriver-cv-eng.pdf"
+      : "loriver-cv-swe.pdf";
+
+    cvLink.href = `/public/files/${fileName}`;
+    cvLink.setAttribute("download", dlName);
+  }
+
 }
 
 // Init / DOM ready 
